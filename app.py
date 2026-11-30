@@ -112,16 +112,18 @@ with left:
         ascending=False
     ).head(10)
 
-    fig2 = px.bar(
-        top10.sort_values("cases_per_100k"),
-        x="cases_per_100k",
-        y="country",
-        orientation="h",
-        labels={
-            "cases_per_100k": "Случаев на 100 000 жителей",
-            "country": "Страна"
-        }
-    )
+   fig2 = px.bar(
+    top10.sort_values("cases_per_100k"),
+    x="cases_per_100k",
+    y="country",
+    orientation="h",
+    color="country",
+    color_discrete_sequence=px.colors.qualitative.Set2,
+    labels={
+        "cases_per_100k": "Случаев на 100 000 жителей",
+        "country": "Страна"
+    }
+)
 
     st.plotly_chart(fig2, use_container_width=True)
 
